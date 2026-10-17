@@ -5,28 +5,28 @@ const condos = [
     alt: "The Taylor ski-in and ski-out four-bedroom condo at The Lodge at Mountain Village in Park City",
     cta: "Sleeps 13, Learn More",
     heading: "The Taylor: Luxury 4 bedroom, 3 bath slopeside",
-    href: "https://thelodgeatmountainvillage.bookeddirectly.com/g/park-city/the-taylor-rare-remodeled-park-city-ski-in-out-magnificent-4-br3ba-lux/241e53",
+    href: "https://thelodgeatmountainvillage.bookeddirectly.host/property/241e53",
     image: "/images/park-city-condo3.webp",
   },
   {
     alt: "The Margot luxury slopeside four-bedroom condo at The Lodge at Mountain Village",
     cta: "Sleeps 13, Learn More",
     heading: "The Margot: Rare 4 bedroom, 3 bath slopeside",
-    href: "https://thelodgeatmountainvillage.bookeddirectly.com/g/park-city/just-remodeled-the-margot-rare-ski-in-ski-out-spacious-luxury-and-comfort/fbb760",
+    href: "https://thelodgeatmountainvillage.bookeddirectly.host/property/fbb760",
     image: "/images/park-city-condo1.webp",
   },
   {
     alt: "The Draper two-bedroom condo with a large private porch beside Park City Mountain",
     cta: "Sleeps 7, Learn More",
     heading: "The Draper: Extraordinary 2 bedroom, 2 bath with Giant private porch, slopeside",
-    href: "https://thelodgeatmountainvillage.bookeddirectly.com/g/park-city/just-remodeled-the-draper-rare-ski-in-out-spacious-luxury-huge-porch-views/25af7f",
+    href: "https://thelodgeatmountainvillage.bookeddirectly.host/property/25af7f",
     image: "/images/park-city-condo2.webp",
   },
   {
     alt: "The Hamilton two-bedroom slopeside condo with ski mountain views at The Lodge at Mountain Village",
     cta: "Sleeps 8, Learn More",
     heading: "The Hamilton: Exceptional 2 bedroom, 2 bath slopeside with Stunning Ski Mountain Views",
-    href: "https://thelodgeatmountainvillage.bookeddirectly.com/g/park-city/the-hamilton-rare-ski-in-out-incredible-views-pool-skating-rink-best-park-city-location-stunning/162c7f",
+    href: "https://thelodgeatmountainvillage.bookeddirectly.host/property/162c7f",
     image: "/images/park-city-condo4.webp",
   },
 ];
@@ -104,7 +104,7 @@ export function HomePage() {
         </h1>
         <div className="button-div">
           <a
-            href="https://thelodgeatmountainvillage.bookeddirectly.com/"
+            href="https://thelodgeatmountainvillage.bookeddirectly.host/"
             rel="noreferrer"
             target="_blank"
           >
@@ -134,7 +134,7 @@ export function HomePage() {
             </p>
             <div className="button-div">
               <a
-                href="https://thelodgeatmountainvillage.bookeddirectly.com/"
+                href="https://thelodgeatmountainvillage.bookeddirectly.host/"
                 rel="noreferrer"
                 target="_blank"
               >
