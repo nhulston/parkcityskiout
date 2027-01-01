@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
-import App from "./App";
+import App, { type InitialBlogData } from "./App";
 import "./styles.css";
 
 const rootElement = document.getElementById("root");
@@ -20,10 +20,21 @@ if ("serviceWorker" in navigator) {
     .catch(() => undefined);
 }
 
-ReactDOM.createRoot(rootElement).render(
+const initialDataElement = document.getElementById("initial-blog-data");
+const initialBlogData = initialDataElement?.textContent
+  ? JSON.parse(initialDataElement.textContent) as InitialBlogData
+  : undefined;
+
+const app = (
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <App initialBlogData={initialBlogData} />
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+if (initialBlogData) {
+  ReactDOM.hydrateRoot(rootElement, app);
+} else {
+  ReactDOM.createRoot(rootElement).render(app);
+}

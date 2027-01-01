@@ -51,3 +51,20 @@ The deploy script now rebuilds images, waits for Postgres, runs `alembic upgrade
 - Docker publishes frontend/backend only to `127.0.0.1`.
 - `/admin` and `/api/admin/` are protected by basic auth.
 - The backend trusts admin requests only when nginx sends `X-Admin-User: admin`.
+
+## Blog HTML and formatting
+
+Public `/blog` and `/blog/:slug` requests are rendered on each request by the internal
+`blog-renderer` service, using the existing public API and shared React components.
+The response includes the article, headings, links, title, description, canonical URL,
+and structured data before JavaScript runs. The browser hydrates that same content.
+Publishing or editing a post does not require rebuilding the frontend.
+
+The post title supplies the page title, and its summary supplies the meta description
+(with the existing 180-character limit). When the summary is empty, the description
+falls back to the article text. In the body, use `## Section title` for H2 sections
+and `[Restaurant name](https://restaurant-website.com)` for clickable names.
+
+Run `npm --prefix frontend test` to build both browser and server bundles and test
+the HTML responses, formatting, metadata, missing posts, and API failures.
+Deploy with the existing `./deploy.sh` command, which also starts `blog-renderer`.
