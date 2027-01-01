@@ -27,12 +27,22 @@ services:
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
 
-  frontend:
+  blog-renderer:
     build:
       context: ./frontend
+      target: renderer
     restart: unless-stopped
     depends_on:
       - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      target: web
+    restart: unless-stopped
+    depends_on:
+      - backend
+      - blog-renderer
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-8081}:80"
 

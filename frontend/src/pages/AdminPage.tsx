@@ -1050,9 +1050,14 @@ export function AdminPage() {
                   }
                   required
                   rows={14}
+                  aria-describedby="blog-formatting-help"
                   value={blogForm.body_markdown}
                 />
               </label>
+              <p id="blog-formatting-help">
+                Use <code>## Section title</code> for section headings and{" "}
+                <code>[Restaurant name](https://restaurant-website.com)</code> for links.
+              </p>
               <label className="checkbox-row">
                 <input
                   checked={blogForm.published}

@@ -21,14 +21,14 @@ function formatByline(value: string, author: string): string {
   return author.trim() ? `${formattedDate} • By ${author.trim()}` : formattedDate;
 }
 
-export function BlogPostPage() {
+export function BlogPostPage({ initialPost }: { initialPost?: BlogPost }) {
   const { slug } = useParams();
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [status, setStatus] = useState<LoadStatus>("loading");
+  const [post, setPost] = useState<BlogPost | null>(initialPost ?? null);
+  const [status, setStatus] = useState<LoadStatus>(initialPost ? "ready" : "loading");
   const [error, setError] = useState("");
 
   const description = post
-    ? truncateText(toPlainText(post.summary || post.body_markdown), 180)
+    ? truncateText(post.summary.trim() || toPlainText(post.body_markdown), 180)
     : "Read Park City travel advice and lodging insights from The Lodge at Mountain Village.";
 
   const postJsonLd = useMemo(() => {
@@ -95,7 +95,7 @@ export function BlogPostPage() {
   });
 
   useEffect(() => {
-    if (!slug) {
+    if (!slug || initialPost) {
       return undefined;
     }
 
@@ -120,7 +120,7 @@ export function BlogPostPage() {
     return () => {
       ignore = true;
     };
-  }, [slug]);
+  }, [slug, initialPost]);
 
   return (
     <div className="page-content">

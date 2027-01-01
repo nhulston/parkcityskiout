@@ -20,9 +20,9 @@ function formatByline(value: string, author: string): string {
   return author.trim() ? `${formattedDate} • By ${author.trim()}` : formattedDate;
 }
 
-export function BlogIndexPage() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [status, setStatus] = useState<LoadStatus>("loading");
+export function BlogIndexPage({ initialPosts }: { initialPosts?: BlogPost[] }) {
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts ?? []);
+  const [status, setStatus] = useState<LoadStatus>(initialPosts ? "ready" : "loading");
   const [error, setError] = useState("");
 
   const blogJsonLd = useMemo(
@@ -42,7 +42,7 @@ export function BlogIndexPage() {
         "@type": "BlogPosting",
         headline: post.title,
         url: `${SITE_URL}/blog/${post.slug}`,
-        description: truncateText(toPlainText(post.summary || post.body_markdown), 200),
+        description: truncateText(post.summary.trim() || toPlainText(post.body_markdown), 200),
         datePublished: post.published_at,
         dateModified: post.updated_at,
         author: post.author.trim()
@@ -66,6 +66,7 @@ export function BlogIndexPage() {
   });
 
   useEffect(() => {
+    if (initialPosts) return;
     let ignore = false;
 
     api
@@ -87,7 +88,7 @@ export function BlogIndexPage() {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [initialPosts]);
 
   return (
     <div className="page-content">

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { createContext, useContext, useEffect } from "react";
 
 export const SITE_URL = "https://parkcityskiout.com";
 export const SITE_NAME = "ParkCitySkiOut";
@@ -12,7 +12,7 @@ interface SeoMetaTag {
   property?: string;
 }
 
-interface SeoConfig {
+export interface SeoConfig {
   title: string;
   description: string;
   path: string;
@@ -24,7 +24,9 @@ interface SeoConfig {
   extraMeta?: SeoMetaTag[];
 }
 
-function buildAbsoluteUrl(path: string): string {
+export const ServerSeoContext = createContext<{ current?: SeoConfig } | null>(null);
+
+export function buildAbsoluteUrl(path: string): string {
   if (!path || path === "/") {
     return `${SITE_URL}/`;
   }
@@ -112,17 +114,20 @@ export function truncateText(value: string, maxLength: number): string {
   return `${value.slice(0, maxLength - 1).trimEnd()}…`;
 }
 
-export function usePageSeo({
-  title,
-  description,
-  path,
-  imageAlt,
-  imagePath = "/images/park-city-ski-resort.webp",
-  jsonLd,
-  noindex = false,
-  ogType = "website",
-  extraMeta = [],
-}: SeoConfig): void {
+export function usePageSeo(config: SeoConfig): void {
+  const serverSeo = useContext(ServerSeoContext);
+  if (serverSeo) serverSeo.current = config;
+  const {
+    title,
+    description,
+    path,
+    imageAlt,
+    imagePath = "/images/park-city-ski-resort.webp",
+    jsonLd,
+    noindex = false,
+    ogType = "website",
+    extraMeta = [],
+  } = config;
   const canonicalUrl = buildAbsoluteUrl(path);
   const socialImageUrl = buildAbsoluteUrl(imagePath);
   const robots = noindex ? "noindex, nofollow, noarchive" : DEFAULT_ROBOTS;
